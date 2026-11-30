@@ -51,11 +51,11 @@ execute(commande)
 
 #1-Fonction qui segmente le contenu du fichier en tableau
 
-def readFile(path):
+def ReadFile(path):
     return open(path, 'rb').read().decode('utf-8')
 #Voir p.48 10- Fichier
 
-def segmentation(texte):
+def Segmentation(texte):
     #Cette fonction prend en paramètre un texte et crée 
     #un tableau de tableau
     resultat = []
@@ -75,6 +75,17 @@ def segmentation(texte):
 #Voir p.59 9-Traitement de texte
 #On pourrait faire en sorte d'ajouter les ponctuations (virgules, points, etc.) 
 #et les chiffres si c'est nécessaire On aurrait donc dans notre tableau des [1] et [,] 
+
+def test_Segmentation():
+    assert Segmentation("En informatique, un fichier texte ou fichier texte brut \
+est un fichier dont le contenu représente uniquement une suite de caractères; \
+il utilise nécessairement une forme particulière de codage des caractères qui \
+peut être une variante ou une extension du standard ASCII. Il n'existe aucune \
+définition officielle, et les différentes interprétations de ce qu'est un\
+fichier texte partagent des propriétés essentielles.")
+#Je les vérifié avec codeboot, ça marche. 
+#les ' \' c'est juste pour changer de lignes et l'espace c'est pour éviter que les mots 
+#mots se colles.
 
 def AnalyseMotif(motif):
     #Fonction qui analyse le motif en donnant une liste 
