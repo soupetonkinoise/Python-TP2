@@ -49,5 +49,4 @@ execute(commande)
 #  7. retourner la(les) ligne(s) avec la chaine cible
 #  8. numeroter les lignes
 
-#Cas d'une chaîne de caractères avec et sans espacements
 
