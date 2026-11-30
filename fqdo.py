@@ -49,4 +49,50 @@ execute(commande)
 #  7. retourner la(les) ligne(s) avec la chaine cible
 #  8. numeroter les lignes
 
+#1-Fonction qui segmente le contenu du fichier en tableau
 
+def readFile(path):
+    return open(path, 'rb').read().decode('utf-8')
+#Voir p.48 10- Fichier
+
+def segmentation(texte):
+    #Cette fonction prend en paramètre un texte et crée 
+    #un tableau de tableau
+    resultat = []
+    debut = 0
+
+    while debut < len(texte):
+        if texte[debut].isalpha(): 
+            i = debut+1
+            while i < len(texte) and texte[i].isalpha():
+                i += 1
+            resultat.append(texte[debut:i])
+            debut = i+1
+        else:
+            debut += 1
+
+    return resultat
+#Voir p.59 9-Traitement de texte
+#On pourrait faire en sorte d'ajouter les ponctuations (virgules, points, etc.) 
+#et les chiffres si c'est nécessaire On aurrait donc dans notre tableau des [1] et [,] 
+
+def AnalyseMotif(motif):
+    #Fonction qui analyse le motif en donnant une liste 
+    #d'alternatives qui match les types de motif
+
+
+
+
+
+def LignesAlternative(_, lignes):
+    #Fonction qui cherche toutes les alternatives pour 
+    #chaque types de motifs et leurs lignes
+
+
+
+def AfficherLignes(numeros, lignes):
+    #Fonction qui renvoie toutes les lignes où le motif apparaît
+
+
+def erreur() :
+    #Fonction qui renvoie les erreurs dû au motif ou si non trouvé 
