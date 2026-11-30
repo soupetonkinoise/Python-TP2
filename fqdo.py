@@ -1,3 +1,10 @@
+#IFT-1015: TP2-FQDO
+#Long Bui, matricule: 20269717
+#Belloua Rayane, matricule: 20337456
+#
+#Ce programme cherche les occurences d'un motifs dans un fichier
+#et renvoie les lignes du fichier où le motif est trouvé.
+
 import sys
 
 arguments = sys.argv
@@ -41,3 +48,6 @@ execute(commande)
 #  6. trouver toutes les lignes avec une chaine vide (/)
 #  7. retourner la(les) ligne(s) avec la chaine cible
 #  8. numeroter les lignes
+
+#Cas d'une chaîne de caractères avec et sans espacements
+
