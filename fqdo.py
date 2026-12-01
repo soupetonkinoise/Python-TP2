@@ -114,13 +114,25 @@ def AnalyseMotif(motif):
     segments = [] #ex: pour motif = grou..pe, segments = ["grou", "pe"]
     m = '' #les lettres de gauche à droite du motif
     i = 0 
-    while i < len(motif):
+    while i < len(motif): #Une chaîne de caractères quelconque
         n = motif[i:i+2]
         if n == "..":
             segments.append(m) #donne ["grou"] dans segments si on suit l'ex prècedent
             m = "" #on remet à vide
             i += 2 #on recommence mais avec le reste du motif après les (..)
                    #on aura au final ["grou", "pe"] sans les (..)
+        elif n == ",,": #Séparation de deux motifs 
+
+
+                        #Le caractère '/' lui-même
+
+                        #La chaîne vide
+            
+                        #Lorsque aucun des cas précédents ne correspond
+            
+
+
+        
 
 
 
