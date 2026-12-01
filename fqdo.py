@@ -55,9 +55,12 @@ def ReadFile(path):
     return open(path, 'rb').read().decode('utf-8')
 #Voir p.48 10- Fichier
 
-def Segmentation(texte):
-    #Cette fonction prend en paramètre un texte et crée 
-    #un tableau de tableau
+def decoupeLignes(texte):
+#Fait une découpe pour chaques lignes du fichier 
+    return texte.splitlines()
+
+def segmentation(texte):
+#Sépare les mots du texte 
     resultat = []
     debut = 0
 
@@ -76,6 +79,13 @@ def Segmentation(texte):
 #On pourrait faire en sorte d'ajouter les ponctuations (virgules, points, etc.) 
 #et les chiffres si c'est nécessaire On aurrait donc dans notre tableau des [1] et [,] 
 
+def segmentationLignes(texte):
+
+    resultat = []
+    for ligne in decoupeLignes(texte):
+        resultat.append(segmentation(ligne))
+    return resultat
+
 def test_Segmentation():
     assert Segmentation("En informatique, un fichier texte ou fichier texte brut \
 est un fichier dont le contenu représente uniquement une suite de caractères; \
@@ -85,7 +95,8 @@ définition officielle, et les différentes interprétations de ce qu'est un\
 fichier texte partagent des propriétés essentielles.")
 #Je les vérifié avec codeboot, ça marche. 
 #les ' \' c'est juste pour changer de lignes et l'espace c'est pour éviter que les mots 
-#mots se colles.
+#mots se collent.
+#idéalement il faudrait l'essayer avec readFile avec un vrai fichier .text
 
 def AnalyseMotif(motif):
     #Fonction qui analyse le motif en donnant une liste 
