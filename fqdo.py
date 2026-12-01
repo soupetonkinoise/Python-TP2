@@ -101,6 +101,26 @@ fichier texte partagent des propriétés essentielles.")
 def AnalyseMotif(motif):
     #Fonction qui analyse le motif en donnant une liste 
     #d'alternatives qui match les types de motif
+    #On a que (..) = chaîne de caractères quelconque ex : grou..pe 
+    #qui reviens à chercher grou suivi de pe sur la même ligne
+    #on a que (,,) = séparation d'un ou plusieurs motifs ex: aa,,bb
+    #qui reviens à chercher le premier des deux qui apparait lors de la recherche
+    #on a que (//) = le caractère '/' lui-même, donc on cherche la ou les lignes
+    #qui contiennent ce caractère. 
+    #on a que (/) = chaîne vide soit toutes les lignes si on cherche uniquement /
+    #ex: aa./.bb reviens à chercher aa et bb sur la même ligne
+
+    alternatives = [] #liste qui contient toutes les alternatives 
+    segments = [] #ex: pour motif = grou..pe, segments = ["grou", "pe"]
+    m = '' #les lettres de gauche à droite du motif
+    i = 0 
+    while i < len(motif):
+        n = motif[i:i+2]
+        if n == "..":
+            segments.append(m) #donne ["grou"] dans segments si on suit l'ex prècedent
+            m = "" #on remet à vide
+            i += 2 #on recommence mais avec le reste du motif après les (..)
+                   #on aura au final ["grou", "pe"] sans les (..)
 
 
 
