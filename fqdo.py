@@ -80,7 +80,7 @@ def segmentation(texte):
 #et les chiffres si c'est nécessaire On aurrait donc dans notre tableau des [1] et [,] 
 
 def segmentationLignes(texte):
-
+#Fait une liste de mots par lignes
     resultat = []
     for ligne in decoupeLignes(texte):
         resultat.append(segmentation(ligne))
