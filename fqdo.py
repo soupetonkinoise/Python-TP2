@@ -145,7 +145,7 @@ def AnalyseMotif(motif):
 
 def test_AnalyseMotif():
     assert print(AnalyseMotif('aa..bb')) = [['aa', 'bb']]
-    assert print(AnalyseMotif((AnalyseMotif('aa./.bb')) = [['aa..bb']]
+    assert print(AnalyseMotif((('aa./.bb')) = [['aa..bb']]
     assert print(AnalyseMotif('aa..//..bb')) = [['aa', '/', 'bb']]
     assert print(AnalyseMotif('')) = [['']]
     assert print(AnalyseMotif('Une chaîne de caractères quelconque')) = [['Une chaîne de caractères quelconque']]
