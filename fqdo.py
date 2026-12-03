@@ -151,10 +151,12 @@ def test_AnalyseMotif():
     assert print(AnalyseMotif('Une chaîne de caractères quelconque')) = [['Une chaîne de caractères quelconque']]
 
 
-def LignesAlternative(_, lignes):
+def LignesAlternative(segments, lignes):
     #Fonction qui cherche toutes les alternatives pour 
     #chaque types de motifs et leurs lignes
-
+resultats = []
+for i in range(len(lignes)):
+    
 
 
 def AfficherLignes(numeros, lignes):
