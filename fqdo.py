@@ -114,6 +114,7 @@ def AnalyseMotif(motif):
     segments = [] #ex: pour motif = grou..pe, segments = ["grou", "pe"]
     m = '' #les lettres de gauche à droite du motif
     i = 0 
+    
     while i < len(motif): #Une chaîne de caractères quelconque
         n = motif[i:i+2]
         if n == "..":
@@ -122,14 +123,32 @@ def AnalyseMotif(motif):
             i += 2 #on recommence mais avec le reste du motif après les (..)
                    #on aura au final ["grou", "pe"] sans les (..)
         elif n == ",,": #Séparation de deux motifs 
+            segments.append(m)
+            alternatives.append(segments)
+            segments = []
+            m = ""
+            i += 2
+        elif n == "//":            # la chaîne "/"
+            m += "/"
+            i += 2
+        elif motif[i] == "/":         # la chaîne vide : on n'ajoute rien
+            i += 1
+        else:                         # caractère littéral
+            m += motif[i]
+            i += 1
+   
+    segments.append(m)
+   
+    alternatives.append(segments)
+   
+    return alternatives
 
-
-                        #Le caractère '/' lui-même
-
-                        #La chaîne vide
-            
-                        #Lorsque aucun des cas précédents ne correspond
-            
+def test_AnalyseMotif():
+    assert print(AnalyseMotif('aa..bb')) = [['aa', 'bb']]
+    assert print(AnalyseMotif((AnalyseMotif('aa./.bb')) = [['aa..bb']]
+    assert print(AnalyseMotif('aa..//..bb')) = [['aa', '/', 'bb']]
+    assert print(AnalyseMotif('')) = [['']]
+    assert print(AnalyseMotif('Une chaîne de caractères quelconque')) = [['Une chaîne de caractères quelconque']]
 
 
         
