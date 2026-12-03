@@ -150,19 +150,7 @@ def test_AnalyseMotif():
     assert print(AnalyseMotif('')) = [['']]
     assert print(AnalyseMotif('Une chaîne de caractères quelconque')) = [['Une chaîne de caractères quelconque']]
 
+
 #Utiliser un compteur + chercheur de lignes -> print('compteur -', ['Le contenu de la ligne']) == #ligne - ['Le contenu de la ligne']. 
 
-#def LignesAlternative(segments, lignes):
-    #Fonction qui cherche toutes les alternatives pour 
-    #chaque types de motifs et leurs lignes
-#resultats = []
-#for i in range(len(lignes)):
-    
 
-
-#def AfficherLignes(numeros, lignes):
-    #Fonction qui renvoie toutes les lignes où le motif apparaît
-
-
-#def erreur() :
-    #Fonction qui renvoie les erreurs dû au motif ou si non trouvé 
