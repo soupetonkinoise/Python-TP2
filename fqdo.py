@@ -128,7 +128,7 @@ def AnalyseMotif(motif):
             segments = []
             m = ""
             i += 2
-        elif n == "//":            # la chaîne "/"
+        elif n == "//":               # la chaîne "/"
             m += "/"
             i += 2
         elif motif[i] == "/":         # la chaîne vide : on n'ajoute rien
@@ -149,12 +149,6 @@ def test_AnalyseMotif():
     assert print(AnalyseMotif('aa..//..bb')) = [['aa', '/', 'bb']]
     assert print(AnalyseMotif('')) = [['']]
     assert print(AnalyseMotif('Une chaîne de caractères quelconque')) = [['Une chaîne de caractères quelconque']]
-
-
-        
-
-
-
 
 
 def LignesAlternative(_, lignes):
