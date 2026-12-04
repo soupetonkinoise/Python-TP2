@@ -9,28 +9,31 @@ import sys
 
 arguments = sys.argv
 
-script_name = sys.argv[0]
-commande = sys.argv[1]
-string = sys.argv[2]
-fichier = sys.argv[3]
+description = 'description de commande fqdo.py + no vers.'
+liste_arguments_acceptes = "Un example de input: python fqdo.py -n grou tp2.txt\n- Les arguments optionels: -v, -h, -n (inserer -v pour voir la liste des commande)\n- Un motif de mot à rechercher\n- Le path de fichier texte\n\nLes motifs utilisés par fqdo peuvent être constitués des éléments suivants:\n- Des chaînes de caractères qui doivent être trouvées littéralement, comme grou dans l'exemple précédant.\n- L'élément .. qui accepte une chaîne de caractères quelconque.\n- L'élément ,, qui sépare deux motifs, où il suffit qu'un des deux soit trouvé.\n- L'élément // qui accepte seulement la chaîne /.\n- L'élément / qui accepte seulement la chaîne vide."
 
-print("Number of elements:", len(sys.argv)) 
-print("Commande:", commande)
+def execute(arguments):
+    
+    if arguments[1] == '-v': #imprimer la description de fqdo.py
+        print(description)
 
-def execute(commande):
-    if commande[1] == 'v':
-        pass
-    if commande[1] == 'n':
-        pass
-    if commande[1] == 'h':
-        pass
+    elif arguments[1] == '-h': #imprimer les arguments acceptes
+        print(liste_arguments_acceptes)
+
+    elif arguments[1] == '-n': #renvoyer les lignes numerotees
+        texte = ReadFile(str(arguments[3]))
+        lignes = decoupeLignes(texte)
+        motif = AnalyseMotif(arguments[2])
+        AfficherLignes(lignes, motif, 1)
+
+    elif (not arguments[1].isspace()) and arguments[1] != '-': #motif, fichier
+        texte = ReadFile(str(arguments[2]))
+        lignes = decoupeLignes(texte)
+        motif = AnalyseMotif(arguments[1])
+        print(motif)
+        AfficherLignes(lignes, motif, 0)
     else:
         raise ValueError("Argument optionnel inconnu")
-execute(commande)
-
-
-
-
 
 # example input: python fqdo.py -n grou tp2.md
 
@@ -38,16 +41,6 @@ execute(commande)
 # -n: numeroter les lignes de sortie (1.,2.,3.,...)
 # -h: breve description des arguments acceptes
 # - : error arg inconnu
-
-# abstraction: 
-#  1. couper le texte en lignes
-#  2. trouver une chaine dans le texte
-#  3. trouver une chaine suivi par une chaine
-#  4. trouver soit chaine 1 soit chaine 2, separes par ',,' 
-#  5. trouver une chaine separe par / 
-#  6. trouver toutes les lignes avec une chaine vide (/)
-#  7. retourner la(les) ligne(s) avec la chaine cible
-#  8. numeroter les lignes
 
 #1-Fonction qui segmente le contenu du fichier en tableau
 
@@ -65,9 +58,9 @@ def segmentation(texte):
     debut = 0
 
     while debut < len(texte):
-        if texte[debut].isalpha(): #not isspace
+        if not texte[debut].isspace(): 
             i = debut+1
-            while i < len(texte) and texte[i].isalpha():
+            while i < len(texte) and not texte[i].isspace():
                 i += 1
             resultat.append(texte[debut:i])
             debut = i+1
@@ -87,7 +80,7 @@ def segmentationLignes(texte):
     return resultat
 
 def test_Segmentation():
-    assert Segmentation("En informatique, un fichier texte ou fichier texte brut \
+    assert segmentation("En informatique, un fichier texte ou fichier texte brut \
 est un fichier dont le contenu représente uniquement une suite de caractères; \
 il utilise nécessairement une forme particulière de codage des caractères qui \
 peut être une variante ou une extension du standard ASCII. Il n'existe aucune \
@@ -97,6 +90,17 @@ fichier texte partagent des propriétés essentielles.")
 #les ' \' c'est juste pour changer de lignes et l'espace c'est pour éviter que les mots 
 #mots se collent.
 #idéalement il faudrait l'essayer avec readFile avec un vrai fichier .text
+
+def MotifEchappement(texte):
+    lignes = segmentationLignes(texte)
+
+    for ligne in lignes: #on cherche dans chaque ligne
+        for mot in ligne: #on cherche dans chaque mot du ligne 
+            x = mot.find('/') #x est l'index de l'element '/' dans le mot
+            if x == -1: #'/' n'est pas la
+                continue
+            elif x <= len(mot): #on a trouvé '/' dans un mot, ou l'element '/'
+                print(ligne) #imprimer cette ligne
 
 def AnalyseMotif(motif):
     #Fonction qui analyse le motif en donnant une liste 
@@ -144,13 +148,48 @@ def AnalyseMotif(motif):
     return alternatives
 
 def test_AnalyseMotif():
-    assert print(AnalyseMotif('aa..bb')) = [['aa', 'bb']]
-    assert print(AnalyseMotif('aa./.bb')) = [['aa..bb']]
-    assert print(AnalyseMotif('aa..//..bb')) = [['aa', '/', 'bb']]
-    assert print(AnalyseMotif('')) = [['']]
-    assert print(AnalyseMotif('Une chaîne de caractères quelconque')) = [['Une chaîne de caractères quelconque']]
+    assert AnalyseMotif('aa..bb') == [['aa','bb']]
+    assert AnalyseMotif('aa./.bb') == [['aa..bb']]
+    assert AnalyseMotif('aa..//..bb') == [['aa', '/', 'bb']]
+    assert AnalyseMotif('') == [['']]
+    assert AnalyseMotif('Une chaîne de caractères quelconque') == [['Une chaîne de caractères quelconque']]
 
 
 #Utiliser un compteur + chercheur de lignes -> print('compteur -', ['Le contenu de la ligne']) == #ligne - ['Le contenu de la ligne']. 
+            
 
+def AfficherLignes(lignes, motif, numeroter):
+    #numeroter: 0 - sans nombre, 1 - avec nombre
+    compte = 0   #comptage de ligne
+    existe = False   #si un motif existe, on ignore les autres 
+    resultat = []    #tableau des lignes cherchees
+    
 
+    for m in motif: #[['gro'], ['pe']]
+        
+        for ligne in lignes:
+            compte += 1
+            
+            if len(m) == 1: #un seule mot
+                x = ligne.find(m[0])
+                y = x
+                    
+            elif len(m) == 2: #deux mots
+                x = ligne.find(m[0]) #'grou'
+                y = ligne.rfind(m[1]) #'pe'
+                
+            if x == -1 or y == -1 or y < x: #'pe..grou' -> continue
+                continue
+            else:
+                existe = True
+                if numeroter == 1:
+                    ligne = str(compte)+'. '+ligne
+                resultat.append(ligne)
+                            
+        if existe == True:
+            break
+           
+    for r in resultat:
+        print(r)
+
+execute(arguments)
