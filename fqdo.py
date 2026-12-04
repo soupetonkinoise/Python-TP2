@@ -9,8 +9,10 @@ import sys
 
 arguments = sys.argv
 
+## A METTRE A JOUR ###
 description = 'description de commande fqdo.py + no vers.'
 liste_arguments_acceptes = "Un example de input: python fqdo.py -n grou tp2.txt\n- Les arguments optionels: -v, -h, -n (inserer -v pour voir la liste des commande)\n- Un motif de mot à rechercher\n- Le path de fichier texte\n\nLes motifs utilisés par fqdo peuvent être constitués des éléments suivants:\n- Des chaînes de caractères qui doivent être trouvées littéralement, comme grou dans l'exemple précédant.\n- L'élément .. qui accepte une chaîne de caractères quelconque.\n- L'élément ,, qui sépare deux motifs, où il suffit qu'un des deux soit trouvé.\n- L'élément // qui accepte seulement la chaîne /.\n- L'élément / qui accepte seulement la chaîne vide."
+###
 
 def execute(arguments):
     
@@ -154,17 +156,13 @@ def test_AnalyseMotif():
     assert AnalyseMotif('') == [['']]
     assert AnalyseMotif('Une chaîne de caractères quelconque') == [['Une chaîne de caractères quelconque']]
 
-
 #Utiliser un compteur + chercheur de lignes -> print('compteur -', ['Le contenu de la ligne']) == #ligne - ['Le contenu de la ligne']. 
-            
-
 def AfficherLignes(lignes, motif, numeroter):
     #numeroter: 0 - sans nombre, 1 - avec nombre
     compte = 0   #comptage de ligne
     existe = False   #si un motif existe, on ignore les autres 
     resultat = []    #tableau des lignes cherchees
     
-
     for m in motif: #[['gro'], ['pe']]
         
         for ligne in lignes:
@@ -172,12 +170,10 @@ def AfficherLignes(lignes, motif, numeroter):
             
             if len(m) == 1: #un seule mot
                 x = ligne.find(m[0])
-                y = x
-                    
+                y = x        
             elif len(m) == 2: #deux mots
                 x = ligne.find(m[0]) #'grou'
-                y = ligne.rfind(m[1]) #'pe'
-                
+                y = ligne.rfind(m[1]) #'pe' 
             if x == -1 or y == -1 or y < x: #'pe..grou' -> continue
                 continue
             else:
