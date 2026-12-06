@@ -77,7 +77,7 @@ def AnalyseMotif(motif):
     #on a que (//) = le caractère '/' lui-même, donc on cherche la ou les lignes
     #qui contiennent ce caractère. 
     #on a que (/) = chaîne vide soit toutes les lignes si on cherche uniquement /
-    #ex: aa./.bb reviens à chercher aa et bb sur la même ligne
+    #ex: aa./.bb reviens à chercher le motif 'aa..bb' sans considerer l'élément (..)
 
     alternatives = [] #liste qui contient toutes les alternatives 
     segments = [] #ex: pour motif = grou..pe, segments = ["grou", "pe"]
