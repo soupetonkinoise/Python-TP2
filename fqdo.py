@@ -119,7 +119,7 @@ def AfficherLignes(lignes, motif, numero):
             for segment in segments: 
                 i = ligne.find(segment, position)
                 if i == -1: #find renvoi -1 si le segment n'est pas trouvé
-                    trouve = False #on a True jusqu'à preuve du contraire comme ici 
+                    trouve = False #on a True jusqu'à preuve du contraire 
                     break
                 position = i + len(segment) 
             if trouve:
