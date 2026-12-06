@@ -54,45 +54,6 @@ def decoupeLignes(texte):
 #Fait une découpe pour chaques lignes du fichier 
     return texte.splitlines()
 
-def segmentation(texte):
-#Sépare les mots du texte 
-    resultat = []
-    debut = 0
-
-    while debut < len(texte):
-        if not texte[debut].isspace(): 
-            i = debut+1
-            while i < len(texte) and not texte[i].isspace():
-                i += 1
-            resultat.append(texte[debut:i])
-            debut = i+1
-        else:
-            debut += 1
-
-    return resultat
-#Voir p.59 9-Traitement de texte
-#On pourrait faire en sorte d'ajouter les ponctuations (virgules, points, etc.) 
-#et les chiffres si c'est nécessaire On aurrait donc dans notre tableau des [1] et [,] 
-
-def segmentationLignes(texte):
-#Fait une liste de mots par lignes
-    resultat = []
-    for ligne in decoupeLignes(texte):
-        resultat.append(segmentation(ligne))
-    return resultat
-
-def test_Segmentation():
-    assert segmentation("En informatique, un fichier texte ou fichier texte brut \
-est un fichier dont le contenu représente uniquement une suite de caractères; \
-il utilise nécessairement une forme particulière de codage des caractères qui \
-peut être une variante ou une extension du standard ASCII. Il n'existe aucune \
-définition officielle, et les différentes interprétations de ce qu'est un\
-fichier texte partagent des propriétés essentielles.")
-#Je les vérifié avec codeboot, ça marche. 
-#les ' \' c'est juste pour changer de lignes et l'espace c'est pour éviter que les mots 
-#mots se collent.
-#idéalement il faudrait l'essayer avec readFile avec un vrai fichier .text
-
 def MotifEchappement(texte):
     lignes = segmentationLignes(texte)
 
