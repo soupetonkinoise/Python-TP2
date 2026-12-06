@@ -54,6 +54,8 @@ def decoupeLignes(texte):
 #Fait une découpe pour chaques lignes du fichier 
     return texte.splitlines()
 
+#Fonction qui analyse le motif et crée une liste d'alternatives qui 
+#match les types de motif
 def AnalyseMotif(motif):
     #Fonction qui analyse le motif en donnant une liste 
     #d'alternatives qui match les types de motif
@@ -105,11 +107,9 @@ def test_AnalyseMotif():
     assert AnalyseMotif('aa..//..bb') == [['aa', '/', 'bb']]
     assert AnalyseMotif('') == [['']]
     assert AnalyseMotif('Une chaîne de caractères quelconque') == [['Une chaîne de caractères quelconque']]
-
-
-#Utiliser un compteur + chercheur de lignes -> print('compteur -', ['Le contenu de la ligne']) == #ligne - ['Le contenu de la ligne']. 
             
-
+#compte les lignes et affiche le numéro de la lignes avec sont contenu qui correspond
+#à notre motif
 def AfficherLignes(lignes, motif, numeroter):
     #numeroter: 0 - sans nombre, 1 - avec nombre
     x = 0
