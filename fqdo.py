@@ -87,7 +87,7 @@ def AnalyseMotif(motif):
         elif n == "//":               # la chaîne "/"
             m += "/"
             i += 2
-        elif motif[i] == "/":         # la chaîne vide : on n'ajoute rien
+        elif motif[i] == "/":         # la chaîne vide 
             i += 1
         else:                         # caractère littéral
             m += motif[i]
