@@ -104,9 +104,10 @@ def MotifEchappement(texte):
             elif x <= len(mot): #on a trouvé '/' dans un mot, ou l'element '/'
                 print(ligne) #imprimer cette ligne
 
+#Fonction qui analyse le motif et crée une liste d'alternatives qui 
+#match les types de motif
+
 def AnalyseMotif(motif):
-    #Fonction qui analyse le motif en donnant une liste 
-    #d'alternatives qui match les types de motif
     #On a que (..) = chaîne de caractères quelconque ex : grou..pe 
     #qui reviens à chercher grou suivi de pe sur la même ligne
     #on a que (,,) = séparation d'un ou plusieurs motifs ex: aa,,bb
@@ -161,8 +162,8 @@ def test_AnalyseMotif():
 def AfficherLignes(lignes, motif, numero):
     compteur = 0 #compte le nombre de lignes
     for ligne in lignes:
-        compteur += 1 #les lignes vides compte 
-        existe = False #permet de reset notre compteur
+        compteur += 1 
+        existe = False 
         for segments in motif: 
             position = 0
             trouve = True #permet de confirmer si tous les segment du motif sont présents
@@ -173,7 +174,7 @@ def AfficherLignes(lignes, motif, numero):
                     break
                 position = i + len(segment) 
             if trouve:
-                existe = True #dans le cas où 'exsite' est resté True on a que tous les segments
+                existe = True #dans le cas où 'trouve' est resté True on a que tous les segments
                 break         #sont trouvé, on arrete la boucle                     
         if existe:
             if numero == 1:
