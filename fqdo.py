@@ -67,7 +67,6 @@ def MotifEchappement(texte):
 
 #Fonction qui analyse le motif et crée une liste d'alternatives qui 
 #match les types de motif
-
 def AnalyseMotif(motif):
     #On a que (..) = chaîne de caractères quelconque ex : grou..pe 
     #qui reviens à chercher grou suivi de pe sur la même ligne
@@ -78,7 +77,7 @@ def AnalyseMotif(motif):
     #on a que (/) = chaîne vide soit toutes les lignes si on cherche uniquement /
     #ex: aa./.bb reviens à chercher aa et bb sur la même ligne
 
-    alternatives = [] #liste qui contient toutes les alternatives 
+    possibilités = [] #liste qui contient toutes les possibilités 
     segments = [] #ex: pour motif = grou..pe, segments = ["grou", "pe"]
     m = '' #les lettres de gauche à droite du motif
     i = 0 
@@ -92,7 +91,7 @@ def AnalyseMotif(motif):
                    #on aura au final ["grou", "pe"] sans les (..)
         elif n == ",,": #Séparation de deux motifs 
             segments.append(m)
-            alternatives.append(segments)
+            possibilités.append(segments)
             segments = []
             m = ""
             i += 2
@@ -107,9 +106,9 @@ def AnalyseMotif(motif):
    
     segments.append(m)
    
-    alternatives.append(segments)
+    possibilités.append(segments)
    
-    return alternatives
+    return possibilités
 
 def test_AnalyseMotif():
     assert AnalyseMotif('aa..bb') == [['aa','bb']]
