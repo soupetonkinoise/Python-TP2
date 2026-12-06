@@ -50,9 +50,19 @@ def ReadFile(path):
     return open(path, 'rb').read().decode('utf-8')
 #Voir p.48 10- Fichier
 
+def test_ReadFile():
+    assert ReadFile()
+    assert ReadFile()
+    assert ReadFile()
+
 def decoupeLignes(texte):
 #Fait une découpe pour chaques lignes du fichier 
     return texte.splitlines()
+
+def test_decoupeLignes():
+    assert decoupeLignes()
+    assert decoupeLignes()
+    assert decoupeLignes()
 
 #Fonction qui analyse le motif et crée une liste d'alternatives qui 
 #match les types de motif
@@ -147,3 +157,9 @@ def AfficherLignes(lignes, motif, numeroter):
         print(r)
 
 execute(arguments)
+
+def test_AfficherLignes():
+    assert AfficherLignes()
+    assert AfficherLignes()
+    assert AfficherLignes()
+    
