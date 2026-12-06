@@ -157,35 +157,25 @@ def test_AnalyseMotif():
     assert AnalyseMotif('Une chaîne de caractères quelconque') == [['Une chaîne de caractères quelconque']]
 
 #Utiliser un compteur + chercheur de lignes -> print('compteur -', ['Le contenu de la ligne']) == #ligne - ['Le contenu de la ligne']. 
-def AfficherLignes(lignes, motif, numeroter):
-    #numeroter: 0 - sans nombre, 1 - avec nombre
-    compte = 0   #comptage de ligne
-    existe = False   #si un motif existe, on ignore les autres 
-    resultat = []    #tableau des lignes cherchees
-    
-    for m in motif: #[['gro'], ['pe']]
-        
-        for ligne in lignes:
-            compte += 1
-            
-            if len(m) == 1: #un seule mot
-                x = ligne.find(m[0])
-                y = x        
-            elif len(m) == 2: #deux mots
-                x = ligne.find(m[0]) #'grou'
-                y = ligne.rfind(m[1]) #'pe' 
-            if x == -1 or y == -1 or y < x: #'pe..grou' -> continue
-                continue
+def AfficherLignes(lignes, motif, numero):
+    compteur = 0 #compte le nombre de lignes
+    for ligne in lignes:
+        compteur += 1 #les lignes vides compte 
+        existe = False #permet de reset notre compteur
+        for segments in motif: 
+            position = 0
+            trouve = True #permet de confirmer si tous les segment du motif sont présents
+            for segment in segments: 
+                i = ligne.find(segment, position)
+                if i == -1:
+                    trouve = False #on a True jusqu'à preuve du contraire comme ici 
+                    break
+                position = i + len(segment) 
+            if trouve:
+                existe = True #dans le cas où 'exsite' est resté True on a que tous les segments
+                break         #sont trouvé, on arrete la boucle                     
+        if existe:
+            if numero == 1:
+                print(str(compteur) + ":" + ligne)
             else:
-                existe = True
-                if numeroter == 1:
-                    ligne = str(compte)+'. '+ligne
-                resultat.append(ligne)
-                            
-        if existe == True:
-            break
-           
-    for r in resultat:
-        print(r)
-
-execute(arguments)
+                print(ligne)
