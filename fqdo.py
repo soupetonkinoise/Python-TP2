@@ -156,7 +156,8 @@ def test_AnalyseMotif():
     assert AnalyseMotif('') == [['']]
     assert AnalyseMotif('Une chaîne de caractères quelconque') == [['Une chaîne de caractères quelconque']]
 
-#Utiliser un compteur + chercheur de lignes -> print('compteur -', ['Le contenu de la ligne']) == #ligne - ['Le contenu de la ligne']. 
+#compte les lignes et affiche le numéro de la lignes avec sont contenu qui correspond
+#à notre motif
 def AfficherLignes(lignes, motif, numero):
     compteur = 0 #compte le nombre de lignes
     for ligne in lignes:
@@ -167,7 +168,7 @@ def AfficherLignes(lignes, motif, numero):
             trouve = True #permet de confirmer si tous les segment du motif sont présents
             for segment in segments: 
                 i = ligne.find(segment, position)
-                if i == -1:
+                if i == -1: #find renvoi -1 si le segment n'est pas trouvé
                     trouve = False #on a True jusqu'à preuve du contraire comme ici 
                     break
                 position = i + len(segment) 
