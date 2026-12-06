@@ -54,17 +54,6 @@ def decoupeLignes(texte):
 #Fait une découpe pour chaques lignes du fichier 
     return texte.splitlines()
 
-def MotifEchappement(texte):
-    lignes = segmentationLignes(texte)
-
-    for ligne in lignes: #on cherche dans chaque ligne
-        for mot in ligne: #on cherche dans chaque mot du ligne 
-            x = mot.find('/') #x est l'index de l'element '/' dans le mot
-            if x == -1: #'/' n'est pas la
-                continue
-            elif x <= len(mot): #on a trouvé '/' dans un mot, ou l'element '/'
-                print(ligne) #imprimer cette ligne
-
 #Fonction qui analyse le motif et crée une liste d'alternatives qui 
 #match les types de motif
 def AnalyseMotif(motif):
