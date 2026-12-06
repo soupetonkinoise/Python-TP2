@@ -72,7 +72,8 @@ def AnalyseMotif(motif):
     #On a que (..) = chaîne de caractères quelconque ex : grou..pe 
     #qui reviens à chercher grou suivi de pe sur la même ligne
     #on a que (,,) = séparation d'un ou plusieurs motifs ex: aa,,bb
-    #qui reviens à chercher le premier des deux qui apparait lors de la recherche
+    #qui reviens à chercher la ligne qui affiche soit 'aa' soit 'bb' soit les deux 
+    #segments dans la même ligne
     #on a que (//) = le caractère '/' lui-même, donc on cherche la ou les lignes
     #qui contiennent ce caractère. 
     #on a que (/) = chaîne vide soit toutes les lignes si on cherche uniquement /
