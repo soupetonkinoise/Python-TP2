@@ -142,7 +142,7 @@ execute(arguments)
 #Tests unitaires des fonctions:
 def test_decoupeLignes():
     assert decoupeLignes("") == []
-    assert decoupeLignes("a/nb") == ['a', 'b']
+    assert decoupeLignes("a/nb") == ["a", "b"]
     assert decoupeLignes(('groupe\nLe groupe de travail\ngrou pe')) == ['groupe', 'Le groupe de travail', 'grou pe']
 
 def test_AnalyseMotif():
