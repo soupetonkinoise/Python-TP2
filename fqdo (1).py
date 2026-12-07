@@ -56,7 +56,7 @@ def decoupeLignes(texte):
 #Fonction qui analyse le motif et crée une liste de possibilités qui match les types de motif
 def AnalyseMotif(motif):
     #On analyse le motif et ses éléments par ordre de priorité
-    #d'alternatives qui match les types de motif
+    #de possibilités qui match les types de motif
     #On a que (..) = chaîne de caractères quelconque ex : grou..pe 
     #qui reviens à chercher grou suivi de pe sur la même ligne
     #on a que (,,) = séparation d'un ou plusieurs motifs ex: aa,,bb
