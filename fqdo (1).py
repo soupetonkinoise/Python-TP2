@@ -74,7 +74,7 @@ def AnalyseMotif(motif):
     
     while i < len(motif): #voir p.66 09-traitement de texte
         n = motif[i:i+2]  #comparaison de tranches à partir de i, on a deux caractères qui se suivent:
-        if n == "..":     #(",,", ",,", "//")
+        if n == "..":     #("..", ",,", "//")
             segments.append(m) #donne ["grou"] dans segments si on suit l'ex. prècedent
             m = "" #on remet à vide
             i += 2 #on recommence mais avec le reste du motif après les (..)
