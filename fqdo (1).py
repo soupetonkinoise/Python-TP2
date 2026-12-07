@@ -141,8 +141,11 @@ execute(arguments)
 
 #Tests unitaires des fonctions:
 def test_decoupeLignes():
+    
     assert decoupeLignes("") == []
     assert decoupeLignes("a/nb") == ["a", "b"]
+    assert decoupeLignes('\n\n\n') == ['','','']
+    assert decoupeLignes('Ligne 1\nLigne 2\nLigne 3') == ['Ligne 1','Ligne 2','Ligne 3']
     assert decoupeLignes(('groupe\nLe groupe de travail\ngrou pe')) == ['groupe', 'Le groupe de travail', 'grou pe']
 
 def test_AnalyseMotif():
@@ -153,9 +156,15 @@ def test_AnalyseMotif():
     assert AnalyseMotif('Une chaîne de caractères quelconque') == [['Une chaîne de caractères quelconque']]
 
 def test_AfficherLignes():
-    assert AfficherLignes() == 
-    assert AfficherLignes() == 
-    assert AfficherLignes() ==
+    texte ='grou pe\npe puis grou\ngrou..pe\ngrou/pe\ngrou//pe\ntiti\ntoto\ntiti et toto\nabc\nabcd\naa\naaaa'
+    lignes = texte.splitlines()
+
+    assert AfficherLignes(lignes,['titi'],0) == ['titi', 'titi et toto']
+    assert AfficherLignes(lignes,[['titi'],['toto']],0) == ['titi', 'titi et toto']
+    assert AfficherLignes(lignes,[['titi','toto']],0) == ['titi et toto']
+    assert AfficherLignes(lignes,[['ti','ti'],['to','to']],0) == ['titi', 'titi et toto']
+    assert AfficherLignes(lignes,[['/']],0) == ['grou/pe', 'grou//pe']
+    assert AfficherLignes(lignes,[['']],0) == ['grou pe', 'pe puis grou', 'grou..pe', 'grou/pe', 'grou//pe', 'titi', 'toto', 'titi et toto', 'abc', 'abcd', 'aa', 'aaaa']
             
 def test_unitaires():
     test_decoupeLignes()
