@@ -100,8 +100,7 @@ def AnalyseMotif(motif):
    
     return possibilités
             
-#compte les lignes et affiche le numéro de la lignes avec sont contenu qui correspond
-#à notre motif
+#compte les lignes et affiche le numéro de la lignes avec sont contenu qui correspond à notre motif
 def AfficherLignes(lignes, motif, numeroter):
     #numeroter: 0 - sans nombre, 1 - avec nombre
     x = 0
