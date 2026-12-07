@@ -1,0 +1,15 @@
+Un example de input:
+python fqdo.py -n grou tp2.txt
+
+- Les arguments optionels: -v, -h, -n (inserer -v pour voir la liste des commande)
+- Un motif de mot à rechercher
+- Le nom de fichier texte
+
+Les motifs utilisés par fqdo peuvent être constitués des éléments suivants:
+- Des chaînes de caractères qui doivent être trouvées littéralement, comme grou dans l'exemple précédant.
+- L'élément .. qui accepte une chaîne de caractères quelconque.
+- L'élément ,, qui sépare deux motifs, où il suffit qu'un des deux soit trouvé.
+- L'élément // qui accepte seulement la chaîne /.
+- L'élément / qui accepte seulement la chaîne vide.
+
+Si le motif contient ',' , il faut insérer ce motif dans '' pour qu'il soit reconnu comme une chaîne de caractère.

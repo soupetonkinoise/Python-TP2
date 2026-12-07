@@ -8,29 +8,31 @@
 import sys
 
 arguments = sys.argv
+description = open('description.txt','rb').read().decode('utf-8')
+liste_arguments_acceptes = open('liste_arguments_acceptes.txt','rb').read().decode('utf-8')
 
-script_name = sys.argv[0]
-commande = sys.argv[1]
-string = sys.argv[2]
-fichier = sys.argv[3]
+def execute(arguments):
+    
+    if arguments[1] == '-v': #imprimer la description de fqdo.py
+        print(description)
 
-print("Number of elements:", len(sys.argv)) 
-print("Commande:", commande)
+    elif arguments[1] == '-h': #imprimer les arguments acceptes
+        print(liste_arguments_acceptes)
 
-def execute(commande):
-    if commande[1] == 'v':
-        pass
-    if commande[1] == 'n':
-        pass
-    if commande[1] == 'h':
-        pass
+    elif arguments[1] == '-n': #renvoyer les lignes numerotees
+        texte = ReadFile(str(arguments[3]))
+        lignes = decoupeLignes(texte)
+        motif = AnalyseMotif(arguments[2])
+        AfficherLignes(lignes, motif, 1)
+
+    elif (not arguments[1].isspace()) and arguments[1][0] != '-': #motif, fichier
+        texte = ReadFile(str(arguments[2]))
+        lignes = decoupeLignes(texte)
+        motif = AnalyseMotif(arguments[1])
+        AfficherLignes(lignes, motif, 0)
+        
     else:
         raise ValueError("Argument optionnel inconnu")
-execute(commande)
-
-
-
-
 
 # example input: python fqdo.py -n grou tp2.md
 
@@ -39,118 +41,132 @@ execute(commande)
 # -h: breve description des arguments acceptes
 # - : error arg inconnu
 
-# abstraction: 
-#  1. couper le texte en lignes
-#  2. trouver une chaine dans le texte
-#  3. trouver une chaine suivi par une chaine
-#  4. trouver soit chaine 1 soit chaine 2, separes par ',,' 
-#  5. trouver une chaine separe par / 
-#  6. trouver toutes les lignes avec une chaine vide (/)
-#  7. retourner la(les) ligne(s) avec la chaine cible
-#  8. numeroter les lignes
-
-#1-Fonction qui segmente le contenu du fichier en tableau
-
+#Fonction qui lit le fichier demandé                   
 def ReadFile(path):
-    return open(path, 'rb').read().decode('utf-8')
-#Voir p.48 10- Fichier
+    return open(path, 'rb').read().decode('utf-8') #Voir p.48 10- Fichier
 
-def decoupeLignes(texte):
 #Fait une découpe pour chaques lignes du fichier 
+def decoupeLignes(texte):
     return texte.splitlines()
 
-def segmentation(texte):
-#Sépare les mots du texte 
-    resultat = []
-    debut = 0
-
-    while debut < len(texte):
-        if texte[debut].isalpha(): #not isspace
-            i = debut+1
-            while i < len(texte) and texte[i].isalpha():
-                i += 1
-            resultat.append(texte[debut:i])
-            debut = i+1
-        else:
-            debut += 1
-
-    return resultat
-#Voir p.59 9-Traitement de texte
-#On pourrait faire en sorte d'ajouter les ponctuations (virgules, points, etc.) 
-#et les chiffres si c'est nécessaire On aurrait donc dans notre tableau des [1] et [,] 
-
-def segmentationLignes(texte):
-#Fait une liste de mots par lignes
-    resultat = []
-    for ligne in decoupeLignes(texte):
-        resultat.append(segmentation(ligne))
-    return resultat
-
-def test_Segmentation():
-    assert Segmentation("En informatique, un fichier texte ou fichier texte brut \
-est un fichier dont le contenu représente uniquement une suite de caractères; \
-il utilise nécessairement une forme particulière de codage des caractères qui \
-peut être une variante ou une extension du standard ASCII. Il n'existe aucune \
-définition officielle, et les différentes interprétations de ce qu'est un\
-fichier texte partagent des propriétés essentielles.")
-#Je les vérifié avec codeboot, ça marche. 
-#les ' \' c'est juste pour changer de lignes et l'espace c'est pour éviter que les mots 
-#mots se collent.
-#idéalement il faudrait l'essayer avec readFile avec un vrai fichier .text
-
+#Fonction qui analyse le motif et crée une liste de possibilités qui match les types de motif
 def AnalyseMotif(motif):
-    #Fonction qui analyse le motif en donnant une liste 
-    #d'alternatives qui match les types de motif
+    #On analyse le motif et ses éléments par ordre de priorité
+    #de possibilités qui match les types de motif
     #On a que (..) = chaîne de caractères quelconque ex : grou..pe 
     #qui reviens à chercher grou suivi de pe sur la même ligne
     #on a que (,,) = séparation d'un ou plusieurs motifs ex: aa,,bb
-    #qui reviens à chercher le premier des deux qui apparait lors de la recherche
+    #qui reviens à chercher la ligne qui affiche soit 'aa' soit 'bb' soit les deux 
+    #segments dans la même ligne
     #on a que (//) = le caractère '/' lui-même, donc on cherche la ou les lignes
     #qui contiennent ce caractère. 
     #on a que (/) = chaîne vide soit toutes les lignes si on cherche uniquement /
-    #ex: aa./.bb reviens à chercher aa et bb sur la même ligne
+    #ex: aa./.bb reviens à chercher le motif 'aa..bb' sans considerer l'élément (..)
 
-    alternatives = [] #liste qui contient toutes les alternatives 
+    possibilités = [] #liste qui contient toutes les possibilités
     segments = [] #ex: pour motif = grou..pe, segments = ["grou", "pe"]
     m = '' #les lettres de gauche à droite du motif
     i = 0 
     
-    while i < len(motif): #Une chaîne de caractères quelconque
-        n = motif[i:i+2]
-        if n == "..":
-            segments.append(m) #donne ["grou"] dans segments si on suit l'ex prècedent
+    while i < len(motif): #voir p.66 09-traitement de texte
+        n = motif[i:i+2]  #comparaison de tranches à partir de i, on a deux caractères qui se suivent:
+        if n == "..":     #("..", ",,", "//")
+            segments.append(m) #donne ["grou"] dans segments si on suit l'ex. prècedent
             m = "" #on remet à vide
             i += 2 #on recommence mais avec le reste du motif après les (..)
                    #on aura au final ["grou", "pe"] sans les (..)
         elif n == ",,": #Séparation de deux motifs 
             segments.append(m)
-            alternatives.append(segments)
+            possibilités.append(segments)
             segments = []
             m = ""
             i += 2
-        elif n == "//":               # la chaîne "/"
+        elif n == "//":               
             m += "/"
             i += 2
-        elif motif[i] == "/":         # la chaîne vide : on n'ajoute rien
+        elif motif[i] == "/":         
             i += 1
-        else:                         # caractère littéral
+        else:                       
             m += motif[i]
             i += 1
    
     segments.append(m)
    
-    alternatives.append(segments)
+    possibilités.append(segments)
    
-    return alternatives
+    return possibilités
+            
+#compte les lignes et affiche le numéro de la lignes avec sont contenu qui correspond à notre motif
+def AfficherLignes(lignes, motif, numeroter):
+    #numeroter: 0 - sans nombre, 1 - avec nombre
+    x = 0
+    existe = False   #si un motif existe, on ignore les autres 
+    resultat = []    #tableau des lignes cherchees
+    
+    for m in motif:  #[['gro'], ['pe']]
+        compte = 0   #comptage de ligne, reset après chaque motif
+        
+        for ligne in lignes:
+            compte += 1
+            
+            if len(m) == 1: #un seule mot
+                x = ligne.find(m[0])
+                    
+            elif len(m) >= 2: #deux mots et plus, ex ['grou','p','e']
+                index = 0
+                x = ligne.find(m[index]) #'grou'
+                while x != -1 and index < len(m)-1:
+                    index += 1
+                    x = ligne.find(m[index], x)    
+                
+            if x == -1:
+                continue
+            else:
+                existe = True
+                if numeroter == 1:
+                    ligne = str(compte)+'. '+ligne
+                resultat.append(ligne)
+                            
+        if existe == True:
+            break
+           
+    for r in resultat:
+        print(r)
+    return resultat  #pour les test unitaires
+
+execute(arguments)
+
+#Tests unitaires des fonctions:
+def test_decoupeLignes():
+    
+    assert decoupeLignes("") == []
+    assert decoupeLignes("a/nb") == ["a", "b"]
+    assert decoupeLignes('\n\n\n') == ['','','']
+    assert decoupeLignes('Ligne 1\nLigne 2\nLigne 3') == ['Ligne 1','Ligne 2','Ligne 3']
+    assert decoupeLignes(('groupe\nLe groupe de travail\ngrou pe')) == ['groupe', 'Le groupe de travail', 'grou pe']
 
 def test_AnalyseMotif():
-    assert print(AnalyseMotif('aa..bb')) = [['aa', 'bb']]
-    assert print(AnalyseMotif('aa./.bb')) = [['aa..bb']]
-    assert print(AnalyseMotif('aa..//..bb')) = [['aa', '/', 'bb']]
-    assert print(AnalyseMotif('')) = [['']]
-    assert print(AnalyseMotif('Une chaîne de caractères quelconque')) = [['Une chaîne de caractères quelconque']]
+    assert AnalyseMotif('aa..bb') == [['aa','bb']]
+    assert AnalyseMotif('aa./.bb') == [['aa..bb']]
+    assert AnalyseMotif('aa..//..bb') == [['aa', '/', 'bb']]
+    assert AnalyseMotif('') == [['']]
+    assert AnalyseMotif('Une chaîne de caractères quelconque') == [['Une chaîne de caractères quelconque']]
 
+def test_AfficherLignes():
+    texte ='grou pe\npe puis grou\ngrou..pe\ngrou/pe\ngrou//pe\ntiti\ntoto\ntiti et toto\nabc\nabcd\naa\naaaa'
+    lignes = texte.splitlines()
+    assert AfficherLignes(lignes,['titi'],0) == ['titi', 'titi et toto']
+    assert AfficherLignes(lignes,[['titi'],['toto']],0) == ['titi', 'titi et toto']
+    assert AfficherLignes(lignes,[['titi','toto']],0) == ['titi et toto']
+    assert AfficherLignes(lignes,[['ti','ti'],['to','to']],0) == ['titi', 'titi et toto']
+    assert AfficherLignes(lignes,[['/']],0) == ['grou/pe', 'grou//pe']
+    assert AfficherLignes(lignes,[['']],0) == ['grou pe', 'pe puis grou', 'grou..pe', 'grou/pe', 'grou//pe', 'titi', 'toto', 'titi et toto', 'abc', 'abcd', 'aa', 'aaaa']
+            
+def test_unitaires():
+    test_decoupeLignes()
+    test_AnalyseMotif()
+    test_AfficherLignes()
 
-#Utiliser un compteur + chercheur de lignes -> print('compteur -', ['Le contenu de la ligne']) == #ligne - ['Le contenu de la ligne']. 
+test_unitaires()
 
-
+    
