@@ -8,9 +8,8 @@
 import sys
 
 arguments = sys.argv
-
-description = 'description de commande fqdo.py + no vers.'
-liste_arguments_acceptes = "Un example de input: python fqdo.py -n grou tp2.txt\n- Les arguments optionels: -v, -h, -n (inserer -v pour voir la liste des commande)\n- Un motif de mot à rechercher\n- Le path de fichier texte\n\nLes motifs utilisés par fqdo peuvent être constitués des éléments suivants:\n- Des chaînes de caractères qui doivent être trouvées littéralement, comme grou dans l'exemple précédant.\n- L'élément .. qui accepte une chaîne de caractères quelconque.\n- L'élément ,, qui sépare deux motifs, où il suffit qu'un des deux soit trouvé.\n- L'élément // qui accepte seulement la chaîne /.\n- L'élément / qui accepte seulement la chaîne vide."
+description = open('description.txt','rb').read().decode('utf-8')
+liste_arguments_acceptes = open('liste_arguments_acceptes.txt','rb').read().decode('utf-8')
 
 def execute(arguments):
     
@@ -24,14 +23,12 @@ def execute(arguments):
         texte = ReadFile(str(arguments[3]))
         lignes = decoupeLignes(texte)
         motif = AnalyseMotif(arguments[2])
-        print(motif)
         AfficherLignes(lignes, motif, 1)
 
     elif (not arguments[1].isspace()) and arguments[1][0] != '-': #motif, fichier
         texte = ReadFile(str(arguments[2]))
         lignes = decoupeLignes(texte)
         motif = AnalyseMotif(arguments[1])
-        print(motif)
         AfficherLignes(lignes, motif, 0)
         
     else:
@@ -43,7 +40,6 @@ def execute(arguments):
 # -n: numeroter les lignes de sortie (1.,2.,3.,...)
 # -h: breve description des arguments acceptes
 # - : error arg inconnu
-
 
 #Fonction qui lit le fichier demandé                   
 def ReadFile(path):
@@ -104,11 +100,11 @@ def AnalyseMotif(motif):
 def AfficherLignes(lignes, motif, numeroter):
     #numeroter: 0 - sans nombre, 1 - avec nombre
     x = 0
-    compte = 0   #comptage de ligne
     existe = False   #si un motif existe, on ignore les autres 
     resultat = []    #tableau des lignes cherchees
     
-    for m in motif: #[['gro'], ['pe']]
+    for m in motif:  #[['gro'], ['pe']]
+        compte = 0   #comptage de ligne, reset après chaque motif
         
         for ligne in lignes:
             compte += 1
@@ -136,6 +132,7 @@ def AfficherLignes(lignes, motif, numeroter):
            
     for r in resultat:
         print(r)
+    return resultat  #pour les test unitaires
 
 execute(arguments)
 
@@ -158,7 +155,6 @@ def test_AnalyseMotif():
 def test_AfficherLignes():
     texte ='grou pe\npe puis grou\ngrou..pe\ngrou/pe\ngrou//pe\ntiti\ntoto\ntiti et toto\nabc\nabcd\naa\naaaa'
     lignes = texte.splitlines()
-
     assert AfficherLignes(lignes,['titi'],0) == ['titi', 'titi et toto']
     assert AfficherLignes(lignes,[['titi'],['toto']],0) == ['titi', 'titi et toto']
     assert AfficherLignes(lignes,[['titi','toto']],0) == ['titi et toto']
