@@ -163,4 +163,6 @@ def test_unitaires():
     test_AnalyseMotif()
     test_AfficherLignes()
 
+test_unitaires()
+
     
