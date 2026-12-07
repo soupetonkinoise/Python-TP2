@@ -1,0 +1,10 @@
+fqdo.py sert à chercher les occurrences d'un motif dans des fichiers. Plus spécifiquement, il renvoie les lignes du fichier d'entrée dans lesquelles le motif est trouvé. Par exemple on peut chercher le motif grou dans le fichier tp2.md comme suit:
+
+% python fqdo.py grou tp2.md
+Ce travail est à faire en groupes de 2 étudiants. 
+### Travail en groupe
+Le but du travail en groupe n'est pas de diviser la quantité de travail,
+[...]
+%
+
+(les paramètres qui suivent -v et -h ne seraient pas pris en compte)
