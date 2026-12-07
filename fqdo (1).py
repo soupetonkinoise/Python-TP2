@@ -53,7 +53,7 @@ def ReadFile(path):
 def decoupeLignes(texte):
     return texte.splitlines()
 
-#Fonction qui analyse le motif et crée une liste d'alternatives qui match les types de motif
+#Fonction qui analyse le motif et crée une liste de possibilités qui match les types de motif
 def AnalyseMotif(motif):
     #On analyse le motif et ses éléments par ordre de priorité
     #d'alternatives qui match les types de motif
@@ -67,7 +67,7 @@ def AnalyseMotif(motif):
     #on a que (/) = chaîne vide soit toutes les lignes si on cherche uniquement /
     #ex: aa./.bb reviens à chercher le motif 'aa..bb' sans considerer l'élément (..)
 
-    alternatives = [] #liste qui contient toutes les alternatives 
+    possibilités = [] #liste qui contient toutes les possibilités
     segments = [] #ex: pour motif = grou..pe, segments = ["grou", "pe"]
     m = '' #les lettres de gauche à droite du motif
     i = 0 
@@ -81,7 +81,7 @@ def AnalyseMotif(motif):
                    #on aura au final ["grou", "pe"] sans les (..)
         elif n == ",,": #Séparation de deux motifs 
             segments.append(m)
-            alternatives.append(segments)
+            possibilités.append(segments)
             segments = []
             m = ""
             i += 2
@@ -96,9 +96,9 @@ def AnalyseMotif(motif):
    
     segments.append(m)
    
-    alternatives.append(segments)
+    possibilités.append(segments)
    
-    return alternatives
+    return possibilités
             
 #compte les lignes et affiche le numéro de la lignes avec sont contenu qui correspond
 #à notre motif
