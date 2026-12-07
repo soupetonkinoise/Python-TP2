@@ -44,30 +44,18 @@ def execute(arguments):
 # -h: breve description des arguments acceptes
 # - : error arg inconnu
 
-#1-Fonction qui segmente le contenu du fichier en tableau
 
+#Fonction qui lit le fichier demandé                   
 def ReadFile(path):
-    return open(path, 'rb').read().decode('utf-8')
-#Voir p.48 10- Fichier
+    return open(path, 'rb').read().decode('utf-8') #Voir p.48 10- Fichier
 
-def test_ReadFile():
-    assert ReadFile()
-    assert ReadFile()
-    assert ReadFile()
-
-def decoupeLignes(texte):
 #Fait une découpe pour chaques lignes du fichier 
+def decoupeLignes(texte):
     return texte.splitlines()
 
-def test_decoupeLignes():
-    assert decoupeLignes()
-    assert decoupeLignes()
-    assert decoupeLignes()
-
-#Fonction qui analyse le motif et crée une liste d'alternatives qui 
-#match les types de motif
+#Fonction qui analyse le motif et crée une liste d'alternatives qui match les types de motif
 def AnalyseMotif(motif):
-    #Fonction qui analyse le motif en donnant une liste 
+    #On analyse le motif et ses éléments par ordre de priorité
     #d'alternatives qui match les types de motif
     #On a que (..) = chaîne de caractères quelconque ex : grou..pe 
     #qui reviens à chercher grou suivi de pe sur la même ligne
@@ -87,7 +75,7 @@ def AnalyseMotif(motif):
     while i < len(motif): #voir p.66 09-traitement de texte
         n = motif[i:i+2]  #comparaison de tranches à partir de i, on a deux caractères qui se suivent:
         if n == "..":     #(",,", ",,", "//")
-            segments.append(m) #donne ["grou"] dans segments si on suit l'ex prècedent
+            segments.append(m) #donne ["grou"] dans segments si on suit l'ex. prècedent
             m = "" #on remet à vide
             i += 2 #on recommence mais avec le reste du motif après les (..)
                    #on aura au final ["grou", "pe"] sans les (..)
@@ -97,12 +85,12 @@ def AnalyseMotif(motif):
             segments = []
             m = ""
             i += 2
-        elif n == "//":               # la chaîne "/"
+        elif n == "//":               
             m += "/"
             i += 2
-        elif motif[i] == "/":         # la chaîne vide : on n'ajoute rien
+        elif motif[i] == "/":         
             i += 1
-        else:                         # caractère littéral
+        else:                       
             m += motif[i]
             i += 1
    
@@ -111,13 +99,6 @@ def AnalyseMotif(motif):
     alternatives.append(segments)
    
     return alternatives
-
-def test_AnalyseMotif():
-    assert AnalyseMotif('aa..bb') == [['aa','bb']]
-    assert AnalyseMotif('aa./.bb') == [['aa..bb']]
-    assert AnalyseMotif('aa..//..bb') == [['aa', '/', 'bb']]
-    assert AnalyseMotif('') == [['']]
-    assert AnalyseMotif('Une chaîne de caractères quelconque') == [['Une chaîne de caractères quelconque']]
             
 #compte les lignes et affiche le numéro de la lignes avec sont contenu qui correspond
 #à notre motif
@@ -159,8 +140,27 @@ def AfficherLignes(lignes, motif, numeroter):
 
 execute(arguments)
 
+#Tests unitaires des fonctions:
+def test_decoupeLignes():
+    assert decoupeLignes("") == []
+    assert decoupeLignes("a/nb") == 
+    assert decoupeLignes(('groupe\nLe groupe de travail\ngrou pe')) == ['groupe', 'Le groupe de travail', 'grou pe']
+
+def test_AnalyseMotif():
+    assert AnalyseMotif('aa..bb') == [['aa','bb']]
+    assert AnalyseMotif('aa./.bb') == [['aa..bb']]
+    assert AnalyseMotif('aa..//..bb') == [['aa', '/', 'bb']]
+    assert AnalyseMotif('') == [['']]
+    assert AnalyseMotif('Une chaîne de caractères quelconque') == [['Une chaîne de caractères quelconque']]
+
 def test_AfficherLignes():
-    assert AfficherLignes()
-    assert AfficherLignes()
-    assert AfficherLignes()
+    assert AfficherLignes() == 
+    assert AfficherLignes() == 
+    assert AfficherLignes() ==
+            
+def test_unitaires():
+    test_decoupeLignes()
+    test_AnalyseMotif()
+    test_AfficherLignes()
+
     
